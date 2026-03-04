@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be Beauty Berja</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --n: #111111; --b: #fff; --g: #C9A96E; --sf: 'Cormorant Garamond',Georgia,serif; --sm: 'Montserrat',sans-serif; }
+html { scroll-behavior: smooth; }
+body { background: var(--n); color: var(--b); font-family: var(--sm); font-weight: 300; overflow-x: hidden; }
+/* NAV */
+nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 22px 48px; display: flex; justify-content: space-between; align-items: center; transition: all 0.5s; }
+nav.scrolled { background: rgba(17,17,17,0.96); padding: 14px 48px; backdrop-filter: blur(12px); border-bottom: 1px solid rgba(201,169,110,0.2); }
+.logo { font-family: var(--sf); font-size: 1.5rem; color: var(--g); text-decoration: none; letter-spacing: 0.14em; }
+.nav-links { display: flex; gap: 34px; list-style: none; }
+.nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; transition: color 0.3s; }
+.nav-links a:hover { color: var(--g); }
+.nav-cta { border: 1px solid var(--g); color: var(--g); padding: 9px 22px; font-size: 0.63rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: all 0.3s; }
+.nav-cta:hover { background: var(--g); color: var(--n); }
+.hbg { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; }
+.hbg span { width: 24px; height: 1px; background: #fff; display: block; }
+/* HERO */
+.hero { position: relative; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; text-align: center; }
+.hbg-img { position: absolute; inset: 0; background: url('https://cdn0.bodas.net/vendor/00251/3_2/960/jpg/4n5a0004-mejorado-nr_1_200251-171433781774964.jpeg') center/cover no-repeat; transform: scale(1.06); transition: transform 8s ease; }
+.hov { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(17,17,17,0.88) 0%, rgba(17,17,17,0.52) 50%, rgba(17,17,17,0.78) 100%); }
+.hc { position: relative; z-index: 2; padding: 0 22px; max-width: 880px; }
+.hl { font-size: 0.63rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--g); margin-bottom: 18px; display: block; }
+.ht { font-family: var(--sf); font-size: clamp(3.2rem,7.5vw,6.8rem); font-weight: 300; line-height: 1.05; letter-spacing: 0.04em; margin-bottom: 14px; }
+.ht em { color: var(--g); font-style: italic; }
+.hs { font-size: 0.75rem; letter-spacing: 0.34em; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-bottom: 44px; }
+.hdiv { width: 56px; height: 1px; background: var(--g); margin: 0 auto 44px; }
+.btn { display: inline-block; border: 1px solid var(--g); color: var(--b); padding: 15px 46px; font-family: var(--sm); font-size: 0.68rem; letter-spacing: 0.24em; text-transform: uppercase; text-decoration: none; transition: all 0.4s; position: relative; overflow: hidden; }
+.btn::before { content:''; position:absolute; inset:0; background:var(--g); transform:translateX(-100%); transition:transform 0.4s; z-index:-1; }
+.btn:hover::before { transform:translateX(0); }
+.btn:hover { color: var(--n); }
+.si { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 7px; animation: bob 2s infinite; }
+.sl { width: 1px; height: 54px; background: linear-gradient(to bottom, transparent, var(--g)); }
+.st { font-size: 0.52rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--g); }
+@keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0);opacity:.7} 50%{transform:translateX(-50%) translateY(7px);opacity:1} }
+/* LAYOUT */
+.container { max-width: 1180px; margin: 0 auto; padding: 0 48px; }
+section { padding: 110px 0; }
+.sec-label { font-size: 0.58rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--g); margin-bottom: 14px; display: block; }
+.sec-title { font-family: var(--sf); font-size: clamp(2.3rem,4.5vw,4.2rem); font-weight: 300; line-height: 1.1; margin-bottom: 22px; }
+.sec-title em { font-style: italic; color: var(--g); }
+.gline { width: 56px; height: 1px; background: var(--g); margin-bottom: 28px; }
+/* ABOUT */
+.about { background: #0d0d0d; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.aimg { position: relative; }
+.aimg img { width: 100%; height: 560px; object-fit: cover; display: block; }
+.aaccent { position: absolute; bottom: -22px; right: -22px; width: 170px; height: 170px; border: 1px solid var(--g); z-index: -1; }
+.abadge { position: absolute; top: 22px; left: -22px; background: #0d0d0d; border: 1px solid var(--g); padding: 18px 22px; text-align: center; }
+.abnum { font-family: var(--sf); font-size: 2.4rem; color: var(--g); display: block; line-height: 1; }
+.abtxt { font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+.atxt p { color: rgba(255,255,255,0.68); font-size: 0.87rem; line-height: 1.9; margin-bottom: 18px; }
+.feats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+.feat { display: flex; gap: 9px; align-items: flex-start; }
+.fi { color: var(--g); flex-shrink: 0; font-size: 0.8rem; margin-top: 1px; }
+.ft { font-size: 0.76rem; color: rgba(255,255,255,0.63); }
+/* SERVICES */
+.services { background: #0a0a0a; }
+.si2 { text-align: center; max-width: 560px; margin: 0 auto 68px; }
+.si2 p { font-size: 0.8rem; color: rgba(255,255,255,0.52); line-height: 1.9; }
+.sgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+.sc { background: #141414; padding: 42px 30px; position: relative; overflow: hidden; transition: all 0.4s; cursor: default; }
+.sc::after { content:''; position:absolute; bottom:0; left:0; width:100%; height:2px; background:var(--g); transform:scaleX(0); transition:transform 0.4s; transform-origin:left; }
+.sc:hover::after { transform:scaleX(1); }
+.sc:hover { background:#1a1a1a; transform:translateY(-4px); }
+.snum { font-family:var(--sf); font-size:2.8rem; color:rgba(201,169,110,0.1); position:absolute; top:14px; right:22px; }
+.sico { width:42px; height:42px; border:1px solid rgba(201,169,110,0.3); display:flex; align-items:center; justify-content:center; font-size:1rem; margin-bottom:18px; transition:all 0.4s; }
+.sc:hover .sico { background:var(--g); border-color:var(--g); }
+.sn { font-family:var(--sf); font-size:1.35rem; margin-bottom:9px; }
+.sd { font-size:0.74rem; color:rgba(255,255,255,0.48); line-height:1.8; }
+/* STATS */
+.stats { background: var(--n); position: relative; overflow: hidden; }
+.stats::before,.stats::after { content:''; position:absolute; left:0; right:0; height:1px; background:linear-gradient(to right,transparent,var(--g),transparent); }
+.stats::before { top:0; } .stats::after { bottom:0; }
+.sbg { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-family:var(--sf); font-size:17vw; color:rgba(201,169,110,0.03); white-space:nowrap; pointer-events:none; }
+.sgrd { display:grid; grid-template-columns:repeat(4,1fr); position:relative; z-index:2; }
+.stat { text-align:center; padding:72px 28px; border-right:1px solid rgba(201,169,110,0.12); }
+.stat:last-child { border-right:none; }
+.sval { font-family:var(--sf); font-size:clamp(2.8rem,4.5vw,4.8rem); color:var(--g); display:block; margin-bottom:7px; line-height:1; }
+.slbl { font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.42); }
+/* REVIEWS */
+.reviews { background: #0a0a0a; }
+.ri { text-align:center; max-width:560px; margin:0 auto 64px; }
+.rgrd { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.rc { background:#141414; padding:34px 26px; border:1px solid rgba(201,169,110,0.1); position:relative; }
+.rc::before { content:'"'; font-family:var(--sf); font-size:5rem; color:rgba(201,169,110,0.1); position:absolute; top:-6px; left:18px; line-height:1; }
+.rstars { color:var(--g); font-size:0.75rem; letter-spacing:3px; margin-bottom:12px; }
+.rtxt { font-size:0.79rem; color:rgba(255,255,255,0.63); line-height:1.8; margin-bottom:18px; }
+.rauth { display:flex; align-items:center; gap:10px; }
+.rav { width:36px; height:36px; border-radius:50%; background:var(--g); display:flex; align-items:center; justify-content:center; font-family:var(--sf); font-size:1rem; color:var(--n); flex-shrink:0; }
+.rname { font-size:0.76rem; font-weight:500; color:#fff; }
+.rdate { font-size:0.6rem; color:rgba(255,255,255,0.32); }
+.google-badge { display:flex; align-items:center; gap:6px; margin-top:6px; }
+.google-badge svg { width:14px; height:14px; }
+.google-badge span { font-size:0.6rem; color:rgba(255,255,255,0.35); }
+/* FAQ */
+.faq { background: #0d0d0d; }
+.fi2 { text-align:center; max-width:560px; margin:0 auto 64px; }
+.faq-list { max-width:780px; margin:0 auto; display:flex; flex-direction:column; gap:2px; }
+.faq-item { background:#141414; border:1px solid rgba(201,169,110,0.08); overflow:hidden; transition:border-color 0.3s; }
+.faq-item.open { border-color:rgba(201,169,110,0.25); }
+.faq-q { display:flex; justify-content:space-between; align-items:center; padding:24px 28px; cursor:pointer; gap:16px; }
+.faq-qtxt { font-family:var(--sf); font-size:1.1rem; font-weight:400; color:#fff; flex:1; }
+.faq-ico { width:28px; height:28px; border:1px solid rgba(201,169,110,0.3); display:flex; align-items:center; justify-content:center; color:var(--g); font-size:1rem; flex-shrink:0; transition:all 0.3s; }
+.faq-item.open .faq-ico { background:var(--g); color:var(--n); transform:rotate(45deg); }
+.faq-a { max-height:0; overflow:hidden; transition:max-height 0.4s ease, padding 0.3s; }
+.faq-a p { padding:0 28px 22px; font-size:0.82rem; color:rgba(255,255,255,0.62); line-height:1.85; }
+.faq-item.open .faq-a { max-height:200px; }
+/* GALLERY */
+.gallery { background:var(--n); }
+.gi { text-align:center; max-width:540px; margin:0 auto 52px; }
+.masonry { columns:3; column-gap:12px; }
+.mi { break-inside:avoid; margin-bottom:12px; position:relative; overflow:hidden; cursor:pointer; }
+.mi img { width:100%; display:block; transition:transform 0.6s ease; }
+.mi:hover img { transform:scale(1.06); }
+.mov { position:absolute; inset:0; background:rgba(17,17,17,0); display:flex; align-items:center; justify-content:center; transition:background 0.4s; }
+.mi:hover .mov { background:rgba(17,17,17,0.44); }
+.mz { color:var(--g); font-size:1.4rem; opacity:0; transform:scale(0.5); transition:all 0.4s; }
+.mi:hover .mz { opacity:1; transform:scale(1); }
+/* LIGHTBOX */
+.lb { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.96); z-index:9999; align-items:center; justify-content:center; }
+.lb.on { display:flex; }
+.lb img { max-width:90vw; max-height:90vh; object-fit:contain; }
+.lbx { position:absolute; top:22px; right:28px; color:var(--g); font-size:2rem; cursor:pointer; background:none; border:none; }
+/* BANNER */
+.banner { position:relative; height:460px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.bnbg { position:absolute; inset:0; background:url('https://cdn0.bodas.net/vendor/00251/3_2/960/jpg/0f2a2323_1_200251-171433787518408.jpeg') center/cover no-repeat; background-attachment:fixed; }
+.bnov { position:absolute; inset:0; background:rgba(17,17,17,0.76); }
+.bnc { position:relative; z-index:2; text-align:center; padding:0 22px; max-width:680px; }
+.bnc p { font-size:0.72rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--g); margin-bottom:8px; }
+.bnc h2 { font-family:var(--sf); font-size:clamp(1.7rem,3.2vw,2.9rem); font-weight:300; font-style:italic; margin-bottom:28px; }
+/* CONTACT */
+.contact { background:#0a0a0a; }
+.cgrid { display:grid; grid-template-columns:1fr 1.2fr; gap:72px; }
+.ci h3 { font-family:var(--sf); font-size:1.75rem; font-weight:300; margin-bottom:28px; }
+.cd { display:flex; gap:13px; align-items:flex-start; margin-bottom:20px; }
+.cdico { width:36px; height:36px; border:1px solid rgba(201,169,110,0.28); display:flex; align-items:center; justify-content:center; color:var(--g); flex-shrink:0; font-size:0.85rem; }
+.cdtxt { font-size:0.79rem; color:rgba(255,255,255,0.62); line-height:1.7; }
+.cdtxt a { color:var(--g); text-decoration:none; }
+.cdtxt strong { color:#fff; font-weight:500; display:block; margin-bottom:1px; }
+.mframe { width:100%; height:230px; margin-top:24px; border:1px solid rgba(201,169,110,0.18); filter:grayscale(100%) brightness(0.64); }
+.form { display:flex; flex-direction:column; gap:16px; }
+.fg { display:flex; flex-direction:column; gap:5px; }
+.fg label { font-size:0.58rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--g); }
+.fg input,.fg select,.fg textarea { background:transparent; border:none; border-bottom:1px solid rgba(255,255,255,0.16); padding:9px 0; color:#fff; font-family:var(--sm); font-size:0.82rem; font-weight:300; outline:none; transition:border-color 0.3s; }
+.fg input::placeholder,.fg textarea::placeholder { color:rgba(255,255,255,0.22); }
+.fg input:focus,.fg select:focus,.fg textarea:focus { border-bottom-color:var(--g); }
+.fg select { -webkit-appearance:none; cursor:pointer; }
+.fg select option { background:#111; }
+.fg textarea { resize:vertical; min-height:88px; }
+.frow { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.bsub { background:transparent; border:1px solid var(--g); color:var(--g); padding:13px 42px; font-family:var(--sm); font-size:0.66rem; letter-spacing:0.22em; text-transform:uppercase; cursor:pointer; transition:all 0.4s; align-self:flex-start; position:relative; overflow:hidden; }
+.bsub::before { content:''; position:absolute; inset:0; background:var(--g); transform:translateX(-100%); transition:transform 0.4s; z-index:-1; }
+.bsub:hover::before { transform:translateX(0); }
+.bsub:hover { color:var(--n); }
+/* FOOTER */
+footer { background:#070707; border-top:1px solid rgba(201,169,110,0.1); padding:52px 0 26px; }
+.ftop { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:44px; margin-bottom:44px; }
+.flogo { font-family:var(--sf); font-size:1.75rem; color:var(--g); display:block; margin-bottom:13px; letter-spacing:0.08em; }
+.fbrand p { font-size:0.74rem; color:rgba(255,255,255,0.38); line-height:1.8; max-width:250px; }
+.soc { display:flex; gap:9px; margin-top:18px; }
+.soca { width:33px; height:33px; border:1px solid rgba(201,169,110,0.22); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.42); font-size:0.7rem; text-decoration:none; transition:all 0.3s; }
+.soca:hover { border-color:var(--g); color:var(--g); }
+.fcol h4 { font-size:0.56rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--g); margin-bottom:16px; }
+.fcol ul { list-style:none; }
+.fcol li { margin-bottom:8px; }
+.fcol a { font-size:0.74rem; color:rgba(255,255,255,0.38); text-decoration:none; transition:color 0.3s; }
+.fcol a:hover { color:var(--g); }
+.fbot { border-top:1px solid rgba(255,255,255,0.05); padding-top:22px; display:flex; justify-content:space-between; align-items:center; }
+.fcopy { font-size:0.65rem; color:rgba(255,255,255,0.26); }
+.fleg { display:flex; gap:18px; }
+.fleg a { font-size:0.65rem; color:rgba(255,255,255,0.26); text-decoration:none; transition:color 0.3s; }
+.fleg a:hover { color:var(--g); }
+/* REVEAL */
+.rv { opacity:0; transform:translateY(30px); transition:opacity 0.8s cubic-bezier(.16,1,.3,1),transform 0.8s cubic-bezier(.16,1,.3,1); }
+.rv.on { opacity:1; transform:none; }
+.rvl { opacity:0; transform:translateX(-30px); transition:opacity 0.8s cubic-bezier(.16,1,.3,1),transform 0.8s cubic-bezier(.16,1,.3,1); }
+.rvl.on { opacity:1; transform:none; }
+.rvr { opacity:0; transform:translateX(30px); transition:opacity 0.8s cubic-bezier(.16,1,.3,1),transform 0.8s cubic-bezier(.16,1,.3,1); }
+.rvr.on { opacity:1; transform:none; }
+/* ===== MOBILE ===== */
+@media(max-width:1024px){
+  .about-grid,.cgrid{grid-template-columns:1fr;gap:44px}
+  .aimg img{height:360px}
+  .sgrid{grid-template-columns:repeat(2,1fr)}
+  .sgrd{grid-template-columns:repeat(2,1fr)}
+  .stat{border-bottom:1px solid rgba(201,169,110,0.1)}
+  .rgrd{grid-template-columns:1fr 1fr}
+  .ftop{grid-template-columns:1fr 1fr;gap:28px}
+  .masonry{columns:2}
+}
+@media(max-width:768px){
+  nav{padding:16px 20px}
+  nav.scrolled{padding:12px 20px}
+  .nav-links,.nav-cta{display:none}
+  .hbg{display:flex}
+  .container{padding:0 20px}
+  section{padding:72px 0}
+  /* HERO mobile */
+  .ht{font-size:3rem}
+  /* ABOUT mobile */
+  .about-grid{grid-template-columns:1fr;text-align:center}
+  .aimg{margin:0 auto;max-width:340px;width:100%}
+  .aimg img{height:300px}
+  .abadge{left:50%;transform:translateX(-50%);top:auto;bottom:-22px}
+  .aaccent{display:none}
+  .atxt{text-align:left}
+  .feats{text-align:left}
+  /* SERVICES mobile */
+  .sgrid{grid-template-columns:1fr}
+  .si2{text-align:center}
+  /* STATS mobile */
+  .sgrd{grid-template-columns:1fr 1fr}
+  /* REVIEWS mobile */
+  .rgrd{grid-template-columns:1fr}
+  /* FAQ mobile */
+  .faq-list{padding:0}
+  /* GALLERY mobile */
+  .masonry{columns:1}
+  /* CONTACT mobile */
+  .cgrid{grid-template-columns:1fr;gap:44px}
+  .ci{text-align:center}
+  .cd{justify-content:center; text-align:left}
+  .frow{grid-template-columns:1fr}
+  .bsub{align-self:center;width:100%;text-align:center}
+  /* FOOTER mobile */
+  .ftop{grid-template-columns:1fr;text-align:center;gap:28px}
+  .fbrand p{max-width:100%;margin:0 auto}
+  .soc{justify-content:center}
+  .fbot{flex-direction:column;gap:12px;text-align:center}
+  .fleg{flex-wrap:wrap;justify-content:center;gap:12px}
+  /* BANNER mobile */
+  .bnbg{background-attachment:scroll}
+  /* SECTION TITLES mobile */
+  .sec-title{text-align:center}
+  .sec-label{text-align:center;display:block}
+  .gline{margin-left:auto;margin-right:auto}
+  .ri,.gi,.si2,.fi2{text-align:center}
+  .services .si2{text-align:center}
+}
+@media(max-width:480px){
+  .ht{font-size:2.5rem}
+  .hs{font-size:0.65rem;letter-spacing:0.2em}
+  .container{padding:0 16px}
+  .faq-q{padding:18px 18px}
+  .faq-a p{padding:0 18px 18px}
+  .rc{padding:26px 20px}
+}
+</style>
+</head>
+<body>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BeautySalon","name":"Be Beauty Berja","description":"Centro de estética premium en Berja, Almería. Tratamientos faciales, manicura, maquillaje profesional.","telephone":"+34643502878","address":{"@type":"PostalAddress","streetAddress":"Av. José Barrionuevo Peña, 44","addressLocality":"Berja","postalCode":"04760","addressRegion":"Almería","addressCountry":"ES"},"geo":{"@type":"GeoCoordinates","latitude":"36.8407","longitude":"-2.94441"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"53"},"priceRange":"€€"}
+</script>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="logo" href="#inicio">Be Beauty</a>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#resenas">Reseñas</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a class="nav-cta" href="tel:+34643502878">Reservar Cita</a>
+  <button class="hbg" id="hbgBtn"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hbg-img" id="heroImg"></div>
+  <div class="hov"></div>
+  <div class="hc" id="heroContent">
+    <span class="hl">Centro de Estética Premium · Berja, Almería</span>
+    <h1 class="ht">Be <em>Beauty</em><br>Berja</h1>
+    <p class="hs">Donde la belleza se convierte en arte</p>
+    <div class="hdiv"></div>
+    <a class="btn" href="#contacto">Reservar Mi Cita</a>
+  </div>
+  <div class="si"><div class="sl"></div><span class="st">Descubrir</span></div>
+</section>
+
+<!-- SOBRE NOSOTROS -->
+<section class="about" id="nosotros">
+  <div class="container">
+    <div class="about-grid">
+      <div class="aimg rvl">
+        <img src="https://cdn0.bodas.net/vendor/00251/3_2/960/jpeg/whatsapp-image-2023-10-19-at-11-40-07_1_200251-169771234072355.jpeg" alt="Maquillaje profesional Be Beauty Berja" loading="lazy">
+        <div class="aaccent"></div>
+        <div class="abadge"><span class="abnum">5★</span><span class="abtxt">53 Reseñas</span></div>
+      </div>
+      <div class="atxt rvr">
+        <span class="sec-label">Nuestra Historia</span>
+        <h2 class="sec-title">Tu belleza,<br><em>nuestra pasión</em></h2>
+        <div class="gline"></div>
+        <p>En Be Beauty Berja creemos que cada persona merece sentirse extraordinaria. Somos un equipo de profesionales especializadas en estética, cosmética y maquillaje que dedicamos cada momento a realzar tu belleza natural con la máxima atención y cuidado.</p>
+        <p>Nuestro enfoque es completamente personalizado: analizamos tu piel, entendemos tus necesidades y diseñamos tratamientos a medida que transforman no solo tu apariencia, sino también cómo te sientes.</p>
+        <p>Con años de experiencia en Berja y la confianza de cientos de clientas satisfechas, somos el referente de la estética premium en la comarca.</p>
+        <div class="feats">
+          <div class="feat"><span class="fi">◈</span><span class="ft">Diagnóstico personalizado de piel</span></div>
+          <div class="feat"><span class="fi">◈</span><span class="ft">Productos cosméticos de alta gama</span></div>
+          <div class="feat"><span class="fi">◈</span><span class="ft">Técnicas de vanguardia</span></div>
+          <div class="feat"><span class="fi">◈</span><span class="ft">Ambiente exclusivo y acogedor</span></div>
+          <div class="feat"><span class="fi">◈</span><span class="ft">Atención a domicilio disponible</span></div>
+          <div class="feat"><span class="fi">◈</span><span class="ft">Pack novia totalmente personalizado</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="services" id="servicios">
+  <div class="container">
+    <div class="si2">
+      <span class="sec-label">Nuestros Tratamientos</span>
+      <h2 class="sec-title">Servicios de<br><em>excelencia</em></h2>
+      <div class="gline" style="margin:0 auto 18px"></div>
+      <p>Cada tratamiento está diseñado para ofrecerte una experiencia única, combinando las últimas técnicas con productos de la más alta calidad.</p>
+    </div>
+    <div class="sgrid">
+      <div class="sc rv"><span class="snum">01</span><div class="sico">✦</div><h3 class="sn">Estética Facial</h3><p class="sd">Limpiezas profundas, hidratación intensiva, antiaging y peeling. Diagnóstico personalizado y tratamientos a medida para que tu piel luzca perfecta.</p></div>
+      <div class="sc rv"><span class="snum">02</span><div class="sico">◎</div><h3 class="sn">Tratamientos Corporales</h3><p class="sd">Presoterapia, maderoterapia, masajes remodelantes y relajantes. Recupera la armonía de tu cuerpo con tratamientos especializados.</p></div>
+      <div class="sc rv"><span class="snum">03</span><div class="sico">◇</div><h3 class="sn">Manicura & Pedicura</h3><p class="sd">Manicura, pedicura y nail art con los mejores productos. Manos y pies perfectos para cada ocasión, con un acabado impecable.</p></div>
+      <div class="sc rv"><span class="snum">04</span><div class="sico">★</div><h3 class="sn">Maquillaje Profesional</h3><p class="sd">Maquillaje de novia, eventos y ocasiones especiales. Creamos looks únicos que realzan tu belleza natural con elegancia y precisión.</p></div>
+      <div class="sc rv"><span class="snum">05</span><div class="sico">❋</div><h3 class="sn">Cuidado de la Piel</h3><p class="sd">Diagnóstico cutáneo profesional y programas personalizados. Recomendaciones cosméticas adaptadas a tu tipo de piel y estilo de vida.</p></div>
+      <div class="sc rv"><span class="snum">06</span><div class="sico">◉</div><h3 class="sn">Estudio de la Mirada</h3><p class="sd">Diseño de cejas, extensión de pestañas y tratamientos especializados para potenciar tu mirada y enmarcarla perfectamente.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="sbg">BEAUTY</div>
+  <div class="container">
+    <div class="sgrd">
+      <div class="stat rv"><span class="sval" id="sv1">5,0</span><span class="slbl">Valoración Media ⭐</span></div>
+      <div class="stat rv"><span class="sval" id="sv2">53</span><span class="slbl">Reseñas Verificadas</span></div>
+      <div class="stat rv"><span class="sval" id="sv3">100%</span><span class="slbl">Recomendación</span></div>
+      <div class="stat rv"><span class="sval" id="sv4">#1</span><span class="slbl">Centro Estética Berja</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEÑAS GOOGLE -->
+<section class="reviews" id="resenas">
+  <div class="container">
+    <div class="ri rv">
+      <span class="sec-label">Reseñas de Google</span>
+      <h2 class="sec-title">Lo que opinan<br><em>nuestras clientas</em></h2>
+      <div class="gline" style="margin:0 auto 10px"></div>
+      <p style="font-size:0.78rem;color:rgba(255,255,255,0.45);margin-bottom:0">⭐ 5,0 · 53 reseñas verificadas en Google</p>
+    </div>
+    <div class="rgrd">
+      <div class="rc rv">
+        <div class="rstars">★★★★★</div>
+        <p class="rtxt">"Be Beauty es genial. Desde el primer día, el trato es inmejorable y el ambiente estupendo. Están atentas a todo, y siempre cuidando al cliente. En cuanto a los tratamientos, son una maravilla."</p>
+        <div class="rauth">
+          <div class="rav">M</div>
+          <div>
+            <p class="rname">María del Mar Segovia Morales</p>
+            <p class="rdate">Local Guide · Hace un año</p>
+            <div class="google-badge">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+              <span>Reseña verificada de Google</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rc rv">
+        <div class="rstars">★★★★★</div>
+        <p class="rtxt">"Me sorprendieron con un cheque regalo y desde luego puedo asegurar que ha sido el mejor regalo que tuve. Unas grandes profesionales, impecable trabajo y aún mejor trato."</p>
+        <div class="rauth">
+          <div class="rav">L</div>
+          <div>
+            <p class="rname">Luisa Díaz</p>
+            <p class="rdate">Hace 2 años</p>
+            <div class="google-badge">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+              <span>Reseña verificada de Google</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rc rv">
+        <div class="rstars">★★★★★</div>
+        <p class="rtxt">"Excelentes profesionales, me dejaron ideal!!!! Muy atentas en todo momento, el maquillaje y los productos perfectos! Repetiré sin duda!"</p>
+        <div class="rauth">
+          <div class="rav">P</div>
+          <div>
+            <p class="rname">Paz Aguirre</p>
+            <p class="rdate">7 reseñas · Hace 2 años</p>
+            <div class="google-badge">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+              <span>Reseña verificada de Google</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:44px">
+      <a class="btn" href="https://maps.google.com/?q=Be+Beauty+Berja" target="_blank" rel="noopener" style="opacity:1">Ver todas las reseñas en Google</a>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER -->
+<div class="banner">
+  <div class="bnbg"></div>
+  <div class="bnov"></div>
+  <div class="bnc">
+    <p>"Desde el primer día el trato es inmejorable"</p>
+    <h2>La belleza que mereces, en el centro que te cuida</h2>
+    <a class="btn" href="tel:+34643502878" style="display:inline-block;margin-top:4px">643 50 28 78</a>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="fi2 rv">
+      <span class="sec-label">Preguntas Frecuentes</span>
+      <h2 class="sec-title">Todo lo que<br><em>necesitas saber</em></h2>
+      <div class="gline" style="margin:0 auto"></div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item rv">
+        <div class="faq-q" onclick="tog(this)">
+          <span class="faq-qtxt">¿Necesito reservar cita previa?</span>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a"><p>Sí, recomendamos reservar cita previa para garantizarte la atención personalizada que mereces y el tiempo necesario para tu tratamiento. Puedes contactarnos por teléfono al 643 50 28 78 o enviarnos un mensaje a través del formulario de contacto.</p></div>
+      </div>
+      <div class="faq-item rv">
+        <div class="faq-q" onclick="tog(this)">
+          <span class="faq-qtxt">¿Hacéis servicios a domicilio?</span>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a"><p>Sí, ofrecemos servicios a domicilio especialmente para maquillaje de novia y eventos especiales. El recargo por desplazamiento varía según la distancia. Consúltanos sin compromiso y te facilitamos presupuesto personalizado.</p></div>
+      </div>
+      <div class="faq-item rv">
+        <div class="faq-q" onclick="tog(this)">
+          <span class="faq-qtxt">¿En qué consiste el Pack Novia?</span>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a"><p>El Pack Novia es completamente personalizado, garantizando el mejor resultado. Incluye un programa específico y selecto adaptado a tus necesidades y personalidad: desde tratamientos previos de piel hasta maquillaje el día de la boda, manicura, pedicura y mucho más.</p></div>
+      </div>
+      <div class="faq-item rv">
+        <div class="faq-q" onclick="tog(this)">
+          <span class="faq-qtxt">¿Con cuánta antelación debo reservar para mi boda?</span>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a"><p>Para bodas recomendamos contactarnos con la mayor antelación posible, idealmente varios meses antes. Esto nos permite preparar un programa de tratamientos previos para que tu piel luzca perfecta el gran día y realizar una prueba de maquillaje con tiempo suficiente.</p></div>
+      </div>
+      <div class="faq-item rv">
+        <div class="faq-q" onclick="tog(this)">
+          <span class="faq-qtxt">¿Qué métodos de pago aceptáis?</span>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a"><p>Aceptamos pago con tarjeta de crédito/débito (Visa, Mastercard) y en efectivo. Para reservas de servicios especiales como Pack Novia puede solicitarse un pequeño anticipo para confirmar la fecha.</p></div>
+      </div>
+      <div class="faq-item rv">
+        <div class="faq-q" onclick="tog(this)">
+          <span class="faq-qtxt">¿Tenéis tratamientos para hombres?</span>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a"><p>Sí, ofrecemos tratamientos faciales, corporales y de cuidado de la piel para todo tipo de clientes. El bienestar y la belleza no tienen género. Consúltanos y diseñamos un programa adaptado a tus necesidades específicas.</p></div>
+      </div>
+      <div class="faq-item rv">
+        <div class="faq-q" onclick="tog(this)">
+          <span class="faq-qtxt">¿Qué marcas de productos utilizáis?</span>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a"><p>Trabajamos exclusivamente con productos cosméticos de alta gama, seleccionados por su eficacia y calidad. Nuestras profesionales realizan diagnósticos de piel para recomendar los productos más adecuados para cada clienta.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="galeria">
+  <div class="container">
+    <div class="gi rv">
+      <span class="sec-label">Nuestro Trabajo</span>
+      <h2 class="sec-title">Galería<br><em>Premium</em></h2>
+      <div class="gline" style="margin:0 auto 14px"></div>
+      <p style="font-size:0.78rem;color:rgba(255,255,255,0.46)">Cada imagen cuenta una historia de transformación y belleza.</p>
+    </div>
+    <div class="masonry">
+      <div class="mi rv" onclick="openlb(this)"><img src="https://cdn0.bodas.net/vendor/00251/3_2/960/jpeg/whatsapp-image-2023-10-19-at-11-40-07_1_200251-169771234072355.jpeg" alt="Maquillaje novia Be Beauty Berja" loading="lazy"><div class="mov"><span class="mz">⊕</span></div></div>
+      <div class="mi rv" onclick="openlb(this)"><img src="https://cdn0.bodas.net/vendor/00251/3_2/960/jpg/-dsc7494-2_1_200251-166178524983028.jpeg" alt="Últimos retoques" loading="lazy"><div class="mov"><span class="mz">⊕</span></div></div>
+      <div class="mi rv" onclick="openlb(this)"><img src="https://cdn0.bodas.net/vendor/00251/3_2/960/jpg/img-20220527-170802_1_200251-166178605454078.jpeg" alt="Manicura premium" loading="lazy"><div class="mov"><span class="mz">⊕</span></div></div>
+      <div class="mi rv" onclick="openlb(this)"><img src="https://cdn0.bodas.net/vendor/00251/3_2/960/jpg/img-20220419-wa0011_1_200251-166178581695179.jpeg" alt="Maquillaje novia Almería" loading="lazy"><div class="mov"><span class="mz">⊕</span></div></div>
+      <div class="mi rv" onclick="openlb(this)"><img src="https://cdn0.bodas.net/vendor/00251/3_2/960/jpeg/whatsapp-image-2023-10-19-at-11-36-16-4_1_200251-169771233028570.jpeg" alt="Novia natural" loading="lazy"><div class="mov"><span class="mz">⊕</span></div></div>
+      <div class="mi rv" onclick="openlb(this)"><img src="https://cdn0.bodas.net/vendor/00251/3_2/960/jpeg/whatsapp-image-2023-10-19-at-11-40-07-2_1_200251-169771233720372.jpeg" alt="Maquillando a la novia" loading="lazy"><div class="mov"><span class="mz">⊕</span></div></div>
+      <div class="mi rv" onclick="openlb(this)"><img src="https://cdn0.bodas.net/vendor/00251/3_2/960/jpeg/whatsapp-image-2023-10-19-at-11-36-16_1_200251-169771233111713.jpeg" alt="Resultados estética" loading="lazy"><div class="mov"><span class="mz">⊕</span></div></div>
+      <div class="mi rv" onclick="openlb(this)"><img src="https://cdn0.bodas.net/vendor/00251/3_2/960/jpg/4n5a0004-mejorado-nr_1_200251-171433781774964.jpeg" alt="Be Beauty Berja" loading="lazy"><div class="mov"><span class="mz">⊕</span></div></div>
+      <div class="mi rv" onclick="openlb(this)"><img src="https://cdn0.bodas.net/vendor/00251/3_2/960/jpg/0f2a2323_1_200251-171433787518408.jpeg" alt="Tratamiento facial" loading="lazy"><div class="mov"><span class="mz">⊕</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" onclick="closelb()">
+  <button class="lbx" onclick="closelb()">✕</button>
+  <img id="lbimg" src="" alt="">
+</div>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <div class="container">
+    <div class="cgrid">
+      <div class="ci">
+        <span class="sec-label">Reserva tu cita</span>
+        <h2 class="sec-title" style="font-size:2.3rem">Estamos aquí<br><em>para ti</em></h2>
+        <div class="gline"></div>
+        <div class="cd rv"><div class="cdico">📍</div><div class="cdtxt"><strong>Dirección</strong>Av. José Barrionuevo Peña, 44<br>04760 Berja, Almería</div></div>
+        <div class="cd rv"><div class="cdico">📞</div><div class="cdtxt"><strong>Teléfono</strong><a href="tel:+34643502878">643 50 28 78</a></div></div>
+        <div class="cd rv"><div class="cdico">⭐</div><div class="cdtxt"><strong>Valoración Google</strong>5,0 de 5 estrellas · 53 reseñas</div></div>
+        <iframe class="mframe" src="https://www.openstreetmap.org/export/embed.html?bbox=-2.9570%2C36.8365%2C-2.9320%2C36.8445&layer=mapnik&marker=36.8407%2C-2.9444" title="Ubicación Be Beauty Berja" loading="lazy"></iframe>
+      </div>
+      <div class="rvr">
+        <h3 style="font-family:var(--sf);font-size:1.55rem;font-weight:300;margin-bottom:26px">Envíanos un mensaje</h3>
+        <form class="form" onsubmit="fsub(event)">
+          <div class="frow">
+            <div class="fg"><label>Nombre</label><input type="text" placeholder="Tu nombre completo" required></div>
+            <div class="fg"><label>Teléfono</label><input type="tel" placeholder="Número de teléfono"></div>
+          </div>
+          <div class="fg"><label>Email</label><input type="email" placeholder="tu@email.com" required></div>
+          <div class="fg"><label>Servicio</label>
+            <select>
+              <option value="">Selecciona un servicio...</option>
+              <option>Estética Facial</option>
+              <option>Tratamientos Corporales</option>
+              <option>Manicura & Pedicura</option>
+              <option>Maquillaje Profesional</option>
+              <option>Cuidado de la Piel</option>
+              <option>Estudio de la Mirada</option>
+              <option>Pack Novia</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="fg"><label>Mensaje</label><textarea placeholder="Cuéntanos qué necesitas..."></textarea></div>
+          <button class="bsub" type="submit" id="fbtn">Enviar Mensaje</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="ftop">
+      <div class="fbrand">
+        <span class="flogo">Be Beauty Berja</span>
+        <p>Centro de estética premium en Berja, Almería. Tu belleza y bienestar son nuestra razón de ser.</p>
+        <div class="soc">
+          <a class="soca" href="https://www.instagram.com/bebeautyberja" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a class="soca" href="https://www.facebook.com/bebeautyberja" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+          <a class="soca" href="https://wa.me/34643502878" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+        </div>
+      </div>
+      <div class="fcol"><h4>Servicios</h4><ul><li><a href="#servicios">Estética Facial</a></li><li><a href="#servicios">Tratamientos Corporales</a></li><li><a href="#servicios">Manicura & Pedicura</a></li><li><a href="#servicios">Maquillaje Profesional</a></li><li><a href="#servicios">Pack Novia</a></li></ul></div>
+      <div class="fcol"><h4>Centro</h4><ul><li><a href="#nosotros">Sobre Nosotras</a></li><li><a href="#resenas">Reseñas</a></li><li><a href="#faq">Preguntas Frecuentes</a></li><li><a href="#galeria">Galería</a></li><li><a href="#contacto">Reservas</a></li></ul></div>
+      <div class="fcol"><h4>Contacto</h4><ul><li><a href="#">Av. J. Barrionuevo Peña, 44</a></li><li><a href="#">04760 Berja, Almería</a></li><li><a href="tel:+34643502878">643 50 28 78</a></li><li><a href="https://maps.google.com/?q=36.8407,-2.94441" target="_blank" rel="noopener">Cómo llegar →</a></li></ul></div>
+    </div>
+    <div class="fbot">
+      <p class="fcopy">© 2025 Be Beauty Berja · Centro de Estética Premium · Berja, Almería</p>
+      <div class="fleg"><a href="#">Aviso Legal</a><a href="#">Privacidad</a><a href="#">Cookies</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAV SCROLL
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>60));
+
+// HERO ENTRANCE ANIMATION
+(function(){
+  var hc=document.getElementById('heroContent');
+  if(!hc)return;
+  Array.from(hc.children).forEach(function(el,i){
+    el.style.cssText='opacity:0;transform:translateY(18px);transition:opacity 0.8s ease '+(0.25+i*0.18)+'s,transform 0.8s ease '+(0.25+i*0.18)+'s';
+  });
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      Array.from(hc.children).forEach(function(el){el.style.opacity='1';el.style.transform='translateY(0)';});
+    });
+  });
+})();
+
+// HERO PARALLAX
+window.addEventListener('scroll',function(){
+  var hi=document.getElementById('heroImg');
+  if(hi)hi.style.transform='scale(1.06) translateY('+(scrollY*0.25)+'px)';
+});
+
+// BANNER PARALLAX
+window.addEventListener('scroll',function(){
+  var b=document.querySelector('.bnbg');
+  if(!b)return;
+  var r=b.parentElement.getBoundingClientRect();
+  if(r.top<window.innerHeight&&r.bottom>0)b.style.transform='translateY('+(r.top*0.28)+'px)';
+});
+
+// SCROLL REVEAL
+var obs=new IntersectionObserver(function(e){
+  e.forEach(function(en){
+    if(en.isIntersecting){
+      var el=en.target,sibs=Array.from(el.parentElement.children),idx=sibs.indexOf(el);
+      setTimeout(function(){el.classList.add('on');},idx*80);
+      obs.unobserve(el);
+    }
+  });
+},{threshold:0.08,rootMargin:'0px 0px -36px 0px'});
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(function(el){obs.observe(el);});
+
+// STATS COUNT-UP
+var sobs=new IntersectionObserver(function(e){
+  e.forEach(function(en){
+    if(en.isIntersecting){
+      count('sv1',5.0,1,',0');
+      count('sv2',53,0,'');
+      count('sv3',100,0,'%');
+      sobs.unobserve(en.target);
+    }
+  });
+},{threshold:0.4});
+var sg=document.querySelector('.sgrd');
+if(sg)sobs.observe(sg);
+function count(id,target,dec,suffix){
+  var el=document.getElementById(id);
+  if(!el||id==='sv4')return;
+  var cur=0,step=target/(1800/16);
+  var t=setInterval(function(){
+    cur=Math.min(cur+step,target);
+    el.textContent=(dec?cur.toFixed(dec).replace('.',','):Math.floor(cur))+suffix;
+    if(cur>=target)clearInterval(t);
+  },16);
+}
+
+// FAQ TOGGLE
+function tog(btn){
+  var item=btn.parentElement;
+  document.querySelectorAll('.faq-item.open').forEach(function(i){if(i!==item)i.classList.remove('open');});
+  item.classList.toggle('open');
+}
+
+// LIGHTBOX
+function openlb(el){
+  document.getElementById('lbimg').src=el.querySelector('img').src;
+  document.getElementById('lb').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closelb(){
+  document.getElementById('lb').classList.remove('on');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closelb();});
+
+// FORM SUBMIT
+function fsub(e){
+  e.preventDefault();
+  var b=document.getElementById('fbtn');
+  b.textContent='✓ Mensaje Enviado';
+  b.style.cssText='background:var(--g);color:var(--n);border-color:var(--g)';
+  setTimeout(function(){b.textContent='Enviar Mensaje';b.style.cssText='';e.target.reset();},3000);
+}
+</script>
+</body>
+</html>
